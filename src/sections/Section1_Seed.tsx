@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { SectionContainer } from '@/components/SectionContainer';
+import { ChevronDown } from 'lucide-react';
+import { HeroCanvas } from '@/components/3d/HeroCanvas';
 
 export const Section1Seed = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -15,63 +17,101 @@ export const Section1Seed = () => {
     const scale = useTransform(scrollYProgress, [0, 1], [1, 1.5]);
     const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
+    const titleWords = "Every journey begins with a seed.".split(" ");
+
     return (
-        <SectionContainer id="seed" className="min-h-screen relative overflow-hidden" children={<div ref={containerRef} className="flex flex-col items-center justify-center min-h-screen text-center relative z-10 w-full max-w-3xl mx-auto pt-20">
-            <motion.div style={{ opacity, scale, y }} className="space-y-16">
+        <SectionContainer id="seed" phase="germination" className="min-h-screen relative overflow-hidden">
+            <div ref={containerRef} className="flex flex-col items-center justify-center min-h-screen text-center relative z-10 w-full max-w-3xl mx-auto pt-20">
+                <motion.div style={{ opacity, scale, y }} className="space-y-16">
 
-                {/* Seed Visual */}
-                <div className="relative">
+                    {/* Seed Visual with 3D Canvas */}
+                    <div className="relative h-[400px] w-full max-w-lg mx-auto">
+                        <HeroCanvas />
+
+                        {/* Interactive Soil Bed / Base Reflection */}
+                        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-4 bg-gradient-to-r from-transparent via-[#2E1F14]/40 to-transparent blur-xl rounded-full -z-20" />
+                    </div>
+
+                    {/* Staggered Typography */}
+                    <div className="space-y-6">
+                        <h1 className="text-6xl md:text-8xl lg:text-9xl font-extralight text-white tracking-tighter leading-[0.9] font-display max-w-4xl mx-auto text-balance">
+                            Every journey begins<br />
+                            with a <span className="font-normal text-nature-300 drop-shadow-[0_0_15px_rgba(107,191,89,0.3)] italic">seed.</span>
+                        </h1>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 1, delay: 2.5 }}
+                            className="pt-12 space-y-3"
+                        >
+                            <motion.div className="h-px w-24 bg-gradient-to-r from-transparent via-nature-500/50 to-transparent mx-auto mb-8" />
+                            <motion.p
+                                className="text-3xl md:text-5xl text-white/90 font-display font-light tracking-tight"
+                            >
+                                Vedant Ghatole
+                            </motion.p>
+                            <motion.p
+                                className="text-nature-400 font-mono tracking-[0.4em] text-[10px] md:text-xs uppercase opacity-70"
+                            >
+                                Born April 13, 2005 • Computer Engineering
+                            </motion.p>
+                        </motion.div>
+                    </div>
+                </motion.div>
+
+                {/* Scroll indicator */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 5.0, duration: 1 }}
+                    className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+                >
+                    <span className="text-nature-500/60 text-xs font-mono tracking-[0.3em] uppercase">Scroll to explore</span>
                     <motion.div
-                        animate={{
-                            boxShadow: ['0 0 30px #97c5b2', '0 0 60px #c2ded0', '0 0 30px #97c5b2'],
-                        }}
-                        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                        className="w-20 h-20 bg-wood-500 rounded-full mx-auto relative z-20 overflow-hidden shadow-[0_0_40px_rgba(151,197,178,0.6)]"
+                        animate={{ y: [0, 6, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
                     >
-                        <div className="absolute inset-0 bg-gradient-to-tr from-[#3f2a20] to-[#8c6450] opacity-90" />
-                        <div className="absolute top-3 right-5 w-6 h-6 bg-white/30 rounded-full blur-md" />
+                        <ChevronDown className="w-5 h-5 text-nature-500/50" />
                     </motion.div>
+                </motion.div>
 
-                    {/* Soil bed */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-96 h-2 bg-[#1a120e] blur-md rounded-full -z-10" />
-                </div>
-
-                {/* Typography Content */}
-                <div className="space-y-6">
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 0.2 }}
-                        className="text-5xl md:text-7xl font-extralight text-white tracking-tight leading-tight"
-                    >
-                        Every journey begins<br />with a <span className="font-normal text-nature-300">seed</span>.
-                    </motion.h1>
-
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 1, delay: 0.8 }}
-                        className="pt-12 space-y-2 border-t border-nature-900/50 max-w-xs mx-auto"
-                    >
-                        <p className="text-2xl text-white/90 font-light">Vedant Ghatole</p>
-                        <p className="text-nature-400 font-mono tracking-widest text-sm uppercase">Born April 13, 2005</p>
-                    </motion.div>
-                </div>
-            </motion.div>
-
-            {/* Floating particles (spores/dust) */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none -z-0 opacity-50">
-                {[...Array(20)].map((_, i) => (
-                    <motion.div
-                        key={i}
-                        initial={{ y: "100vh", x: `${Math.random() * 100}vw`, opacity: 0 }}
-                        animate={{ y: "-10vh", opacity: [0, 1, 0] }}
-                        transition={{ duration: Math.random() * 10 + 10, repeat: Infinity, ease: "linear", delay: Math.random() * 5 }}
-                        className="absolute w-1 h-1 bg-nature-200 rounded-full blur-[1px]"
-                    />
-                ))}
+                {/* Floating particles (spores/dust) - Wrapped in client-side check to prevent hydration mismatch */}
+                <Particles />
             </div>
+        </SectionContainer>
+    );
+};
 
-        </div>} />
+const Particles = () => {
+    const [isClient, setIsClient] = useState(false);
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    if (!isClient) return null;
+
+    return (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none -z-0 opacity-50">
+            {[...Array(25)].map((_, i) => (
+                <motion.div
+                    key={i}
+                    initial={{ y: "100vh", x: `${Math.random() * 100}vw`, opacity: 0 }}
+                    animate={{ y: "-10vh", opacity: [0, 0.8, 0] }}
+                    transition={{
+                        duration: Math.random() * 12 + 8,
+                        repeat: Infinity,
+                        ease: "linear",
+                        delay: Math.random() * 5,
+                    }}
+                    className="absolute rounded-full blur-[1px]"
+                    style={{
+                        width: `${Math.random() * 3 + 1}px`,
+                        height: `${Math.random() * 3 + 1}px`,
+                        backgroundColor: i % 3 === 0 ? '#c2ded0' : i % 3 === 1 ? '#97c5b2' : '#e0efe6',
+                    }}
+                />
+            ))}
+        </div>
     );
 };
